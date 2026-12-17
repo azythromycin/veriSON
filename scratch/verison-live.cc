@@ -259,6 +259,8 @@ int main(int argc, char* argv[])
     cmd.AddValue("bandwidthHz", "NR channel bandwidth in Hz", bandwidthHz);
     cmd.AddValue("carrierHz", "NR center frequency in Hz", carrierHz);
     cmd.AddValue("numerology", "NR numerology", numerology);
+    // Allow a camera frame burst to queue before the next uplink grant.
+    Config::SetDefault("ns3::NrRlcUm::MaxTxBufferSize", UintegerValue(256 * 1024));
     cmd.Parse(argc, argv);
 
     NS_ABORT_MSG_IF(runSeconds < 2 || !std::isfinite(runSeconds),
